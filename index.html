@@ -371,6 +371,53 @@
     <div class="orb orb-emerald"></div>
   </div>
 
+  <!-- Background Audio Element (Auto-plays on "Mulai Patcher" CTA click) -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+
+  <!-- Fullscreen iOS Liquid Glass Welcome Overlay -->
+  <section id="welcomeOverlay" aria-label="Welcome Screen"
+    class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#050507]/85 backdrop-blur-2xl transition-all duration-500 ease-out">
+    <div class="ios-glass-card rounded-[32px] w-full max-w-[440px] p-6 sm:p-8 text-center space-y-6 relative overflow-hidden">
+      <!-- Subtle Top Highlight Glow -->
+      <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-64 h-40 rounded-full bg-cyan-400/20 blur-3xl"></div>
+
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-extrabold tracking-widest text-cyan-300 uppercase">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399] animate-pulse"></span>
+        <span>LOCAL ENGINE • UP TO 4K 120FPS</span>
+      </div>
+
+      <div class="space-y-2">
+        <h2 class="text-2xl sm:text-[28px] font-extrabold tracking-tight text-white leading-tight">
+          METODE ORANG BAEK
+        </h2>
+        <p class="text-xs sm:text-[13px] font-medium text-slate-300 leading-relaxed">
+          Upload video tanpa kompres ulang langsung di browser HP/PC. Follow TikTok
+          <a href="https://www.tiktok.com/@nature.vibes706?_r=1&_t=ZS-9C77akXh7AI" target="_blank" rel="noopener noreferrer"
+            class="inline-flex items-center gap-1 px-2.5 py-0.5 mx-0.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-300 font-extrabold transition-all active:scale-95">
+            <span>@natural.vibes706</span>
+            <span class="text-[10px]">↗</span>
+          </a>
+          untuk apresiasi admin.
+        </p>
+      </div>
+
+      <div class="flex justify-center text-[10px] font-extrabold">
+        <div class="ios-sub-glass rounded-2xl py-2 px-5 text-emerald-300 tracking-wider">
+          NO SERVER
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <button type="button" id="btnStartPatcher" class="btn-primary text-[13.5px] py-3.5 shadow-[0_12px_32px_rgba(254,43,84,0.55)]">
+          <span>MULAI PATCHER</span>
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
   <main class="relative z-10 w-full max-w-[520px] mx-auto space-y-3.5">
 
     <!-- Top iOS Dynamic Status Bar -->
@@ -381,6 +428,12 @@
           LOCAL ENGINE • ZERO SERVER
         </span>
       </div>
+
+      <button type="button" id="btnToggleMusic" title="Play / Pause Musik Latar"
+        class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[10px] font-extrabold tracking-wider text-slate-200 flex-shrink-0 cursor-pointer transition-all active:scale-95">
+        <span id="musicDot" class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+        <span id="musicLabel">BGM OFF</span>
+      </button>
     </header>
 
     <!-- Main Single-Card iOS Liquid Glass Container -->
@@ -392,9 +445,15 @@
           <h1 class="text-[19px] sm:text-[22px] font-extrabold tracking-tight text-white leading-tight">
             METODE ORANG BAEK
           </h1>
-          <p class="text-[11.5px] font-medium text-slate-400 mt-0.5 truncate">
-            Follow Tiktok @natural.vibes706 untuk apresiasi admin
-          </p>
+          <div class="flex flex-wrap items-center gap-1 text-[11px] font-medium text-slate-400 mt-1">
+            <span>Follow Tiktok</span>
+            <a href="https://www.tiktok.com/@nature.vibes706?_r=1&_t=ZS-9C77akXh7AI" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-400/15 hover:bg-cyan-400/25 border border-cyan-400/40 text-cyan-300 font-extrabold transition-all active:scale-95">
+              <span>@natural.vibes706</span>
+              <span class="text-[9.5px]">↗</span>
+            </a>
+            <span>untuk apresiasi admin</span>
+          </div>
         </div>
 
         <button type="button" id="badge4k120" title="Klik untuk memacu animasi 1–120 FPS"
@@ -583,6 +642,73 @@
 <script>
 (() => {
   'use strict';
+
+  // 0. Welcome Page Overlay & Background Music Auto-Play ("music.mp3" with fallbacks)
+  (() => {
+    const overlay = document.getElementById('welcomeOverlay');
+    const btnStart = document.getElementById('btnStartPatcher');
+    const audioEl = document.getElementById('bgMusic');
+    const btnToggle = document.getElementById('btnToggleMusic');
+    const musicDot = document.getElementById('musicDot');
+    const musicLabel = document.getElementById('musicLabel');
+
+    if (!audioEl) return;
+
+    const audioSources = ['music.mp3', 'musik.mp3', 'bgm.mp3', 'Music.mp3', 'Musik.mp3'];
+    let srcIdx = 0;
+
+    function loadNextAudioSource() {
+      if (srcIdx >= audioSources.length) return;
+      audioEl.src = audioSources[srcIdx++];
+      audioEl.load();
+    }
+
+    audioEl.addEventListener('error', loadNextAudioSource);
+    loadNextAudioSource();
+
+    function syncMusicBadge(isPlaying) {
+      if (!musicDot || !musicLabel) return;
+      if (isPlaying) {
+        musicDot.className = 'w-1.5 h-1.5 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-ping';
+        musicLabel.textContent = 'BGM ON';
+        musicLabel.className = 'text-cyan-300';
+      } else {
+        musicDot.className = 'w-1.5 h-1.5 rounded-full bg-slate-400';
+        musicLabel.textContent = 'BGM OFF';
+        musicLabel.className = 'text-slate-300';
+      }
+    }
+
+    audioEl.addEventListener('play', () => syncMusicBadge(true));
+    audioEl.addEventListener('pause', () => syncMusicBadge(false));
+
+    if (btnStart && overlay) {
+      btnStart.addEventListener('click', () => {
+        audioEl.volume = 0.65;
+        const playPromise = audioEl.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => syncMusicBadge(false));
+        }
+
+        overlay.classList.add('opacity-0', 'scale-105', 'pointer-events-none');
+        setTimeout(() => {
+          overlay.classList.add('hidden');
+          if (typeof animateFpsRev === 'function') animateFpsRev(840);
+        }, 480);
+      });
+    }
+
+    if (btnToggle) {
+      btnToggle.addEventListener('click', () => {
+        if (audioEl.paused) {
+          audioEl.volume = 0.65;
+          audioEl.play().catch(() => syncMusicBadge(false));
+        } else {
+          audioEl.pause();
+        }
+      });
+    }
+  })();
 
   // 1. Auto-load Dropzone GIF ("Bg.gif" with fallback to "Bg.g")
   (() => {
@@ -1296,4 +1422,4 @@
 })();
 </script>
 </body>
-  </html>
+</html>
