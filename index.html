@@ -1,0 +1,1299 @@
+<!doctype html>
+<html lang="id" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>METODE ORANG BAEK — MP4 FastStart & CapCut Patcher</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    darkMode: 'class',
+    theme: {
+      extend: {
+        fontFamily: {
+          sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif']
+        }
+      }
+    }
+  };
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #050507;
+    --glass: rgba(16, 18, 26, 0.72);
+    --glass-sub: rgba(24, 27, 38, 0.78);
+    --border: rgba(255, 255, 255, 0.12);
+    --accent: #FE2B54;
+    --cyan: #22d3ee;
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Ambient iOS Liquid Glass Mesh Orbs */
+  .ambient-mesh {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(95px);
+    animation: orbFloat 13s ease-in-out infinite alternate;
+  }
+
+  .orb-crimson {
+    width: 340px;
+    height: 340px;
+    top: -90px;
+    left: -85px;
+    background: rgba(254, 43, 84, 0.25);
+  }
+
+  .orb-cyan {
+    width: 360px;
+    height: 360px;
+    bottom: -100px;
+    right: -85px;
+    background: rgba(34, 211, 238, 0.20);
+    animation-delay: -4.5s;
+  }
+
+  .orb-emerald {
+    width: 260px;
+    height: 260px;
+    top: 46%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(52, 211, 153, 0.12);
+    animation-delay: -8.5s;
+  }
+
+  @keyframes orbFloat {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(22px, -20px) scale(1.08); }
+  }
+
+  /* Main iOS Liquid Glass Surface */
+  .ios-glass-card {
+    background: var(--glass);
+    backdrop-filter: blur(28px) saturate(180%);
+    -webkit-backdrop-filter: blur(28px) saturate(180%);
+    border: 1px solid var(--border);
+    box-shadow:
+      0 26px 68px rgba(0, 0, 0, 0.72),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.16);
+  }
+
+  .ios-sub-glass {
+    background: var(--glass-sub);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  }
+
+  /* 3D Extruded Pulsing Chips: Emerald Green (Codecs) */
+  .chip-3d-green {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    color: #ecfdf5;
+    background: linear-gradient(180deg, #34d399 0%, #059669 58%, #047857 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.55);
+    border-left: 1px solid rgba(167, 243, 208, 0.35);
+    border-right: 1px solid rgba(6, 78, 59, 0.6);
+    border-bottom: 3px solid #064e3b;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+    animation: pulseGreen3D 2.4s ease-in-out infinite;
+    transition: transform 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .chip-3d-green.hit {
+    animation: pulseGreen3DFast 0.9s ease-in-out infinite;
+    transform: translateY(-1.5px) scale(1.03);
+  }
+
+  @keyframes pulseGreen3D {
+    0%, 100% {
+      box-shadow:
+        0 4px 0 #022c22,
+        0 8px 18px rgba(52, 211, 153, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      filter: brightness(0.96);
+    }
+    50% {
+      box-shadow:
+        0 4px 0 #022c22,
+        0 10px 26px rgba(52, 211, 153, 0.78),
+        0 0 14px rgba(52, 211, 153, 0.55),
+        inset 0 1px 2px rgba(255, 255, 255, 0.72);
+      filter: brightness(1.13);
+    }
+  }
+
+  @keyframes pulseGreen3DFast {
+    0%, 100% {
+      box-shadow:
+        0 4px 0 #022c22,
+        0 10px 26px rgba(52, 211, 153, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.68);
+      filter: brightness(1.08);
+    }
+    50% {
+      box-shadow:
+        0 4px 0 #022c22,
+        0 14px 34px rgba(52, 211, 153, 0.98),
+        0 0 22px rgba(110, 231, 183, 0.9),
+        inset 0 1px 2px rgba(255, 255, 255, 0.92);
+      filter: brightness(1.26);
+    }
+  }
+
+  /* 3D Extruded Pulsing Chips: Amber/Gold Yellow (Containers) */
+  .chip-3d-yellow {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 6px;
+    border-radius: 12px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #451a03;
+    background: linear-gradient(180deg, #fde047 0%, #f59e0b 58%, #d97706 100%);
+    border-top: 1px solid rgba(255, 255, 255, 0.78);
+    border-left: 1px solid rgba(254, 240, 138, 0.5);
+    border-right: 1px solid rgba(146, 64, 14, 0.55);
+    border-bottom: 3px solid #92400e;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+    animation: pulseYellow3D 2.4s ease-in-out infinite;
+    animation-delay: 1.2s;
+    transition: transform 0.18s ease;
+    white-space: nowrap;
+  }
+
+  .chip-3d-yellow.hit {
+    animation: pulseYellow3DFast 0.9s ease-in-out infinite;
+    transform: translateY(-1.5px) scale(1.03);
+  }
+
+  @keyframes pulseYellow3D {
+    0%, 100% {
+      box-shadow:
+        0 4px 0 #78350f,
+        0 8px 18px rgba(251, 191, 36, 0.32),
+        inset 0 1px 1px rgba(255, 255, 255, 0.65);
+      filter: brightness(0.96);
+    }
+    50% {
+      box-shadow:
+        0 4px 0 #78350f,
+        0 10px 26px rgba(251, 191, 36, 0.82),
+        0 0 14px rgba(253, 224, 71, 0.6),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+      filter: brightness(1.13);
+    }
+  }
+
+  @keyframes pulseYellow3DFast {
+    0%, 100% {
+      box-shadow:
+        0 4px 0 #78350f,
+        0 10px 26px rgba(251, 191, 36, 0.75),
+        inset 0 1px 2px rgba(255, 255, 255, 0.8);
+      filter: brightness(1.08);
+    }
+    50% {
+      box-shadow:
+        0 4px 0 #78350f,
+        0 14px 34px rgba(251, 191, 36, 0.98),
+        0 0 22px rgba(254, 240, 138, 0.92),
+        inset 0 1px 2px rgba(255, 255, 255, 0.96);
+      filter: brightness(1.26);
+    }
+  }
+
+  /* Dropzone with Bg.gif / Bg.g + Frosted Glass Scrim */
+  .dropzone {
+    position: relative;
+    overflow: hidden;
+    border: 1.5px dashed rgba(255, 255, 255, 0.22);
+    border-radius: 20px;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(34, 211, 238, 0.14), transparent 55%),
+      radial-gradient(circle at 82% 82%, rgba(254, 43, 84, 0.16), transparent 55%),
+      rgba(9, 10, 15, 0.85);
+    cursor: pointer;
+    transition: border-color 0.2s ease, transform 0.16s ease, box-shadow 0.2s ease;
+  }
+
+  .dropzone-gif {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .dropzone-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(6, 8, 13, 0.56) 0%, rgba(6, 8, 13, 0.82) 100%);
+    backdrop-filter: blur(2.5px);
+    -webkit-backdrop-filter: blur(2.5px);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .dropzone-inner {
+    position: relative;
+    z-index: 2;
+  }
+
+  .dropzone:hover,
+  .dropzone.drag {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18), 0 16px 36px rgba(34, 211, 238, 0.22);
+  }
+
+  /* Primary iOS Pill Buttons */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 13px 18px;
+    border: 0;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #FE2B54 0%, #e11d48 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    box-shadow:
+      0 10px 26px rgba(254, 43, 84, 0.48),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.38);
+    transition: transform 0.15s ease, opacity 0.2s ease, filter 0.2s ease;
+  }
+
+  .btn-primary:hover { filter: brightness(1.06); }
+  .btn-primary:active { transform: scale(0.98); }
+  .btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  .preset-btn {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    background: rgba(15, 17, 25, 0.72);
+    color: var(--text);
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    transition: all 0.16s ease;
+  }
+
+  .preset-btn.active {
+    border-color: var(--accent);
+    background: rgba(254, 43, 84, 0.14);
+    box-shadow:
+      0 6px 20px rgba(254, 43, 84, 0.20),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.14);
+  }
+
+  .btn-download {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #34d399 0%, #059669 100%);
+    color: #03150e;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    letter-spacing: 0.35px;
+    box-shadow:
+      0 10px 26px rgba(16, 185, 129, 0.38),
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.45);
+    transition: transform 0.15s ease, filter 0.2s ease;
+  }
+
+  .btn-download:hover { filter: brightness(1.06); }
+  .btn-download:active { transform: scale(0.98); }
+</style>
+</head>
+<body class="py-4 px-3.5 sm:py-7 sm:px-5">
+  <!-- Ambient Blurred Mesh Orbs -->
+  <div class="ambient-mesh" aria-hidden="true">
+    <div class="orb orb-crimson"></div>
+    <div class="orb orb-cyan"></div>
+    <div class="orb orb-emerald"></div>
+  </div>
+
+  <main class="relative z-10 w-full max-w-[520px] mx-auto space-y-3.5">
+
+    <!-- Top iOS Dynamic Status Bar -->
+    <header class="ios-glass-card rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="statusLed" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399] flex-shrink-0 transition-all duration-300"></span>
+        <span class="text-[10.5px] font-extrabold tracking-wider text-slate-100 truncate">
+          LOCAL ENGINE • ZERO SERVER
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Single-Card iOS Liquid Glass Container -->
+    <section class="ios-glass-card rounded-[28px] p-4 sm:p-5 space-y-4">
+
+      <!-- Studio Header Deck + Interactive 4K · 120 FPS Rev-Counter Badge -->
+      <div class="flex items-center justify-between gap-3 px-0.5">
+        <div class="min-w-0">
+          <h1 class="text-[19px] sm:text-[22px] font-extrabold tracking-tight text-white leading-tight">
+            METODE ORANG BAEK
+          </h1>
+          <p class="text-[11.5px] font-medium text-slate-400 mt-0.5 truncate">
+            Follow Tiktok @natural.vibes706 untuk apresiasi admin
+          </p>
+        </div>
+
+        <button type="button" id="badge4k120" title="Klik untuk memacu animasi 1–120 FPS"
+          class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-[11px] font-extrabold tracking-wide text-white flex-shrink-0 cursor-pointer select-none transition-all duration-200 active:scale-95">
+          <span class="text-slate-300">4K ·</span>
+          <span id="fpsRevNum" class="inline-block min-w-[3ch] text-right tabular-nums text-cyan-300">120</span>
+          <span class="text-[9.5px] text-slate-300">FPS</span>
+        </button>
+      </div>
+
+      <!-- 3D Extruded Pulsing Chips Row -->
+      <div class="grid grid-cols-4 gap-2">
+        <span id="chip-avc" class="chip-3d-green">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-200"></span>
+          H.264/AVC
+        </span>
+        <span id="chip-hevc" class="chip-3d-green">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-200"></span>
+          H.265/HEVC
+        </span>
+        <span id="chip-mp4" class="chip-3d-yellow">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-950"></span>
+          MP4
+        </span>
+        <span id="chip-mov" class="chip-3d-yellow">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-950"></span>
+          MOV
+        </span>
+      </div>
+
+      <input type="file" id="fileInput" accept="video/mp4,video/quicktime,.mp4,.mov" hidden>
+
+      <!-- Dropzone Area with Bg.gif / Bg.g + Dark Frosted Glass Scrim -->
+      <div class="dropzone p-5 sm:p-6 text-center" id="dropzone" role="button" tabindex="0">
+        <img id="dropzoneGif" class="dropzone-gif hidden" alt="" aria-hidden="true">
+        <div class="dropzone-scrim" aria-hidden="true"></div>
+
+        <div class="dropzone-inner space-y-3">
+          <div class="w-11 h-11 mx-auto rounded-2xl bg-white/10 border border-white/20 backdrop-blur-md flex items-center justify-center shadow-lg">
+            <svg class="w-5 h-5 text-cyan-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.3">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+            </svg>
+          </div>
+
+          <div class="space-y-1.5 max-w-[360px] mx-auto">
+            <h2 class="text-[14px] sm:text-[15px] font-extrabold text-white leading-snug drop-shadow">
+              Upload tanpa Kompres Up To 4k 120FPS. Metode By Orang
+            </h2>
+            <p class="text-[11px] font-medium text-slate-200/90 leading-relaxed drop-shadow">
+              Upload no kompres up to 4k( 120fps )
+            </p>
+          </div>
+
+          <button type="button" class="btn-primary" id="btnPick">PILIH FILE VIDEO</button>
+        </div>
+      </div>
+
+      <!-- Profil Metadata Preset Selector -->
+      <div class="pt-1 space-y-2">
+        <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400 px-0.5">
+          <span>Profil Metadata</span>
+          <span class="text-emerald-400">100% UTUH TANPA RE-ENCODE</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" class="preset-btn active" id="presetCapcut" data-tag="CapCut" data-ts="1000">
+            <b class="block text-xs font-extrabold text-white">CapCut Native</b>
+            <span class="block text-[10px] text-slate-400 mt-0.5">©too=CapCut • Timescale 1000</span>
+          </button>
+          <button type="button" class="preset-btn" id="preset60" data-tag="CapCut" data-ts="600">
+            <b class="block text-xs font-extrabold text-white">60fps Broadcast</b>
+            <span class="block text-[10px] text-slate-400 mt-0.5">©too=CapCut • Timescale 600</span>
+          </button>
+        </div>
+
+        <!-- Keterangan Terpisah Pilihan Profil -->
+        <div class="ios-sub-glass rounded-2xl p-3 space-y-1.5 text-[11px] text-slate-200 leading-relaxed">
+          <div class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 flex-shrink-0"></span>
+            <p>Pilih <strong class="text-cyan-300 font-bold">60 fps</strong> jika kamu mau semua video ber resolusi 1080 dan 60fps.</p>
+          </div>
+          <div class="flex items-start gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-rose-400 mt-1.5 flex-shrink-0"></span>
+            <p>Pilih <strong class="text-rose-300 font-bold">CapCut Native</strong> jika kamu mau sesuai file video kamu up to 4K.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta Panel (Shown when file chosen) -->
+      <div class="hidden space-y-3 pt-1" id="metaPanel">
+        <div class="ios-sub-glass rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-2.5">
+          <span class="text-xs font-bold text-white truncate" id="fileName">—</span>
+          <button type="button" id="btnChange"
+            class="px-3 py-1.5 rounded-full border border-white/15 bg-white/10 hover:bg-white/15 text-slate-100 text-[11px] font-bold flex-shrink-0 cursor-pointer transition-all active:scale-95">
+            Ganti File
+          </button>
+        </div>
+
+        <!-- 5 Spec Cells -->
+        <div class="grid grid-cols-3 gap-2">
+          <div class="ios-sub-glass rounded-2xl p-2.5">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Resolusi</span>
+            <b class="block text-xs font-extrabold text-cyan-300 truncate" id="specRes">—</b>
+          </div>
+          <div class="ios-sub-glass rounded-2xl p-2.5">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">FPS</span>
+            <b class="block text-xs font-extrabold text-emerald-300 truncate" id="specFps">—</b>
+          </div>
+          <div class="ios-sub-glass rounded-2xl p-2.5">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Ukuran</span>
+            <b class="block text-xs font-extrabold text-white truncate" id="specSize">—</b>
+          </div>
+          <div class="ios-sub-glass rounded-2xl p-2.5">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Bitrate</span>
+            <b class="block text-xs font-extrabold text-amber-300 truncate" id="specBitrate">—</b>
+          </div>
+          <div class="ios-sub-glass rounded-2xl p-2.5 col-span-2">
+            <span class="block text-[9px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Codec</span>
+            <b class="block text-xs font-extrabold text-white truncate" id="specCodec">—</b>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="hidden items-center gap-2.5" id="progWrap">
+          <div class="flex-1 h-2 rounded-full bg-white/10 overflow-hidden">
+            <i id="progBar" class="block h-full w-0 bg-gradient-to-r from-cyan-400 to-rose-500 transition-all duration-150"></i>
+          </div>
+          <span class="text-[11px] font-extrabold text-cyan-300 min-w-[82px] text-right tabular-nums" id="progLabel">0%</span>
+        </div>
+
+        <button type="button" class="btn-primary" id="btnPatch">PATCH VIDEO SEKARANG</button>
+
+        <!-- Result Card -->
+        <div class="hidden rounded-2xl p-3.5 bg-emerald-500/10 border border-emerald-400/35 space-y-2.5" id="resultCard">
+          <div class="text-xs font-extrabold text-emerald-300" id="resultTitle">✓ Video Berhasil Di-Patch!</div>
+          <div class="text-[11px] text-slate-200 leading-relaxed" id="resultDesc">—</div>
+          <a class="btn-download" id="btnDownload" download="patched_capcut.mp4">UNDUH VIDEO HASIL PATCH (.MP4)</a>
+        </div>
+      </div>
+
+      <!-- Error Box -->
+      <div class="hidden rounded-2xl p-3 bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs leading-relaxed" id="errBox"></div>
+
+      <!-- Tutorial & Warning Section -->
+      <div class="ios-sub-glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-[11px] font-extrabold uppercase tracking-wider text-white">
+            TUTORIAL CARA UPLOAD
+          </h3>
+          <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-cyan-300">
+            4 LANGKAH
+          </span>
+        </div>
+
+        <ol class="space-y-2 text-[11.5px] text-slate-200 leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-400/35 text-cyan-300 text-[10px] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">1</span>
+            <span>Siapkan video yang sudah di-edit di CapCut, resolusinya bebas (FHD, QHD, 4K).</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-400/35 text-cyan-300 text-[10px] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">2</span>
+            <span>Upload videonya ke web ini lalu klik Patch Video.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-400/35 text-cyan-300 text-[10px] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">3</span>
+            <span>Download hasil Patch-nya.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="w-5 h-5 rounded-full bg-cyan-400/20 border border-cyan-400/35 text-cyan-300 text-[10px] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">4</span>
+            <span>Upload ke TikTok via TikTok Studio Web.</span>
+          </li>
+        </ol>
+
+        <a href="https://www.tiktok.com/tiktokstudio/upload?from=upload" target="_blank" rel="noopener noreferrer"
+          class="flex items-center justify-center w-full py-2.5 px-4 rounded-full bg-white/10 hover:bg-white/15 border border-white/15 text-white text-[11.5px] font-extrabold tracking-wide transition-all active:scale-95">
+          BUKA TIKTOK STUDIO WEB ↗
+        </a>
+
+        <div class="rounded-xl p-3 bg-amber-500/12 border border-amber-400/40 text-amber-200 text-[11px] font-semibold leading-snug">
+          ⚠️ Peringatan: Jangan pernah menambahkan sound dari TikTok langsung agar patch-nya tidak hilang / ter-kompres ulang!
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+<script>
+(() => {
+  'use strict';
+
+  // 1. Auto-load Dropzone GIF ("Bg.gif" with fallback to "Bg.g")
+  (() => {
+    const gifEl = document.getElementById('dropzoneGif');
+    if (!gifEl) return;
+    const sources = ['Bg.gif', 'Bg.g'];
+    let idx = 0;
+    function tryNext() {
+      if (idx >= sources.length) return;
+      const candidate = sources[idx++];
+      const probe = new Image();
+      probe.onload = () => {
+        gifEl.src = candidate;
+        gifEl.classList.remove('hidden');
+      };
+      probe.onerror = tryNext;
+      probe.src = candidate;
+    }
+    tryNext();
+  })();
+
+  // 2. High-Speed 1 -> 120 FPS Rev-Counter Animation
+  let fpsAnimId = null;
+  function animateFpsRev(durationMs = 780) {
+    const numEl = document.getElementById('fpsRevNum');
+    const badgeEl = document.getElementById('badge4k120');
+    if (!numEl || !badgeEl) return;
+
+    if (fpsAnimId) cancelAnimationFrame(fpsAnimId);
+    const start = performance.now();
+    badgeEl.classList.add('border-cyan-400/60', 'shadow-[0_0_18px_rgba(34,211,238,0.45)]');
+    numEl.className = 'inline-block min-w-[3ch] text-right tabular-nums text-white drop-shadow-[0_0_6px_#22d3ee]';
+
+    function frame(now) {
+      const progress = Math.min(1, (now - start) / durationMs);
+      const eased = 1 - Math.pow(1 - progress, 2.35);
+      const val = Math.max(1, Math.min(120, Math.round(1 + eased * 119)));
+      numEl.textContent = String(val);
+      if (progress < 1) {
+        fpsAnimId = requestAnimationFrame(frame);
+      } else {
+        numEl.textContent = '120';
+        numEl.className = 'inline-block min-w-[3ch] text-right tabular-nums text-cyan-300';
+        setTimeout(() => {
+          badgeEl.classList.remove('border-cyan-400/60', 'shadow-[0_0_18px_rgba(34,211,238,0.45)]');
+        }, 320);
+      }
+    }
+    fpsAnimId = requestAnimationFrame(frame);
+  }
+
+  document.getElementById('badge4k120').addEventListener('click', () => animateFpsRev(720));
+  animateFpsRev(820);
+  setInterval(() => {
+    if (!document.hidden && !busy) animateFpsRev(750);
+  }, 4500);
+
+  // 3. Exact ISO-BMFF Binary Engine (from zen_mp4_patcher.html)
+  const CONTAINERS = new Set(['moov', 'trak', 'mdia', 'minf', 'stbl', 'edts', 'dinf', 'udta', 'ilst']);
+  const AUDIO_TAIL_FILLER = Uint8Array.from([
+    0xa0, 0x98, 0x00, 0x40, 0x01, 0x28, 0x00, 0x64, 0x00, 0x00, 0x03, 0x50, 0x00, 0x00, 0x38, 0x00
+  ]);
+  const AUDIO_TAIL_SAMPLE_COUNT = 4;
+
+  const AVC_PROFILES = { 66: 'Baseline', 77: 'Main', 88: 'Extended', 100: 'High', 110: 'High10', 122: 'High422', 244: 'High444' };
+  const HEVC_PROFILES = { 1: 'Main', 2: 'Main10', 3: 'MainStill' };
+
+  function u16(b, o) { return new DataView(b.buffer, b.byteOffset + o, 2).getUint16(0, false); }
+  function u32(b, o) { return new DataView(b.buffer, b.byteOffset + o, 4).getUint32(0, false); }
+  function i32(b, o) { return new DataView(b.buffer, b.byteOffset + o, 4).getInt32(0, false); }
+  function u64(b, o) { return Number(new DataView(b.buffer, b.byteOffset + o, 8).getBigUint64(0, false)); }
+  function wU32(b, o, v) { new DataView(b.buffer, b.byteOffset + o, 4).setUint32(0, v >>> 0, false); }
+  function wU64(b, o, v) { new DataView(b.buffer, b.byteOffset + o, 8).setBigUint64(0, BigInt(Math.round(v)), false); }
+  function typeOf(b, o) { return String.fromCharCode(b[o], b[o + 1], b[o + 2], b[o + 3]); }
+  function setType(b, o, t) { for (let i = 0; i < 4; i++) b[o + i] = t.charCodeAt(i); }
+
+  function concat(parts) {
+    let total = 0;
+    for (const p of parts) total += p.length;
+    const out = new Uint8Array(total);
+    let offset = 0;
+    for (const p of parts) { out.set(p, offset); offset += p.length; }
+    return out;
+  }
+
+  function box(type, payload) {
+    const size = 8 + payload.length;
+    if (size > 0xffffffff) throw new Error('Box ' + type + ' melebihi batas 4GB.');
+    const out = new Uint8Array(size);
+    wU32(out, 0, size);
+    setType(out, 4, type);
+    out.set(payload, 8);
+    return out;
+  }
+
+  function readHeader(data, offset, limit) {
+    if (offset + 8 > limit) return null;
+    let size = u32(data, offset);
+    const type = typeOf(data, offset + 4);
+    let header = 8;
+    if (size === 1) {
+      if (offset + 16 > limit) throw new Error('Header ' + type + ' terpotong.');
+      size = u64(data, offset + 8);
+      header = 16;
+    } else if (size === 0) {
+      size = limit - offset;
+    }
+    if (size < header || offset + size > limit) throw new Error('Box ' + type + ' tidak valid.');
+    return { type, offset, size, header, end: offset + size };
+  }
+
+  function parseTree(data, start, end) {
+    const out = [];
+    let o = start;
+    while (o + 8 <= end) {
+      const h = readHeader(data, o, end);
+      if (!h) break;
+      const node = { type: h.type, raw: data.slice(h.offset, h.end), children: null };
+      if (CONTAINERS.has(h.type)) node.children = parseTree(data, h.offset + h.header, h.end);
+      out.push(node);
+      o = h.end;
+    }
+    return out;
+  }
+
+  function child(n, t) { return n && n.children ? n.children.find(c => c.type === t) || null : null; }
+  function path(n, ts) { let c = n; for (const t of ts) { c = child(c, t); if (!c) return null; } return c; }
+  function payloadStart(leaf) { return u32(leaf.raw, 0) === 1 ? 16 : 8; }
+  function serialize(n) { return n.children ? box(n.type, concat(n.children.map(serialize))) : n.raw; }
+  function cloneTree(n) {
+    return {
+      type: n.type,
+      raw: n.raw ? n.raw.slice() : null,
+      children: n.children ? n.children.map(cloneTree) : null
+    };
+  }
+  function tracks(moov) { return moov.children.filter(c => c.type === 'trak'); }
+  function handlerOf(trak) {
+    const h = path(trak, ['mdia', 'hdlr']);
+    return h ? typeOf(h.raw, payloadStart(h) + 8) : '';
+  }
+  function audioFormatOf(trak) {
+    const stsd = path(trak, ['mdia', 'minf', 'stbl', 'stsd']);
+    if (!stsd) return '';
+    const p = payloadStart(stsd);
+    return p + 16 <= stsd.raw.length ? typeOf(stsd.raw, p + 12) : '';
+  }
+
+  function parseVideoMeta(bytes) {
+    const dv = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+    const t4 = (o) => String.fromCharCode(bytes[o], bytes[o + 1], bytes[o + 2], bytes[o + 3]);
+    function* boxes(s, e) {
+      let o = s;
+      while (o + 8 <= e) {
+        let size = dv.getUint32(o), hdr = 8;
+        const t = t4(o + 4);
+        if (size === 1) { if (o + 16 > e) return; size = Number(dv.getBigUint64(o + 8)); hdr = 16; }
+        else if (size === 0) size = e - o;
+        if (o + size > e) size = e - o;
+        if (size < hdr) return;
+        yield { t, s: o + hdr, e: o + size, rawStart: o };
+        o += size;
+      }
+    }
+    const find = (b, t) => { if (!b) return null; for (const x of boxes(b.s, b.e)) if (x.t === t) return x; return null; };
+
+    const root = { s: 0, e: bytes.length };
+    const ftyp = find(root, 'ftyp');
+    const container = ftyp && t4(ftyp.s) === 'qt  ' ? 'MOV' : 'MP4';
+    const moov = find(root, 'moov');
+    const mdat = find(root, 'mdat');
+    if (!moov) throw new Error('Struktur moov tidak ditemukan pada file.');
+
+    for (const trak of boxes(moov.s, moov.e)) {
+      if (trak.t !== 'trak') continue;
+      const mdia = find(trak, 'mdia');
+      const hdlr = find(mdia, 'hdlr');
+      if (!hdlr || t4(hdlr.s + 8) !== 'vide') continue;
+
+      const out = {
+        container,
+        w: 0, h: 0, fps: 0, bitrate: 0,
+        codecKey: '', codec: '—',
+        fastStart: !!(mdat && moov.rawStart < mdat.rawStart)
+      };
+
+      const mdhd = find(mdia, 'mdhd');
+      let ts = 0, dur = 0;
+      if (mdhd) {
+        if (bytes[mdhd.s] === 1) { ts = dv.getUint32(mdhd.s + 20); dur = Number(dv.getBigUint64(mdhd.s + 24)); }
+        else { ts = dv.getUint32(mdhd.s + 12); dur = dv.getUint32(mdhd.s + 16); }
+      }
+      const seconds = ts ? dur / ts : 0;
+
+      const stbl = find(find(mdia, 'minf'), 'stbl');
+      const stsd = find(stbl, 'stsd');
+      if (stsd) {
+        const es = stsd.s + 16, type = t4(stsd.s + 12);
+        out.w = dv.getUint16(es + 24);
+        out.h = dv.getUint16(es + 26);
+        const kids = { s: es + 78, e: stsd.e };
+        if (type === 'avc1' || type === 'avc3') {
+          out.codecKey = 'avc';
+          const c = find(kids, 'avcC');
+          out.codec = 'H.264' + (c ? ' ' + (AVC_PROFILES[bytes[c.s + 1]] || '') + ' L' + (bytes[c.s + 3] / 10).toFixed(1) : '');
+        } else if (type === 'hvc1' || type === 'hev1') {
+          out.codecKey = 'hevc';
+          const c = find(kids, 'hvcC');
+          out.codec = 'H.265' + (c ? ' ' + (HEVC_PROFILES[bytes[c.s + 1] & 31] || '') + ' L' + (bytes[c.s + 12] / 30).toFixed(1) : '');
+        } else if (type === 'av01') { out.codecKey = 'av1'; out.codec = 'AV1'; }
+        else if (type === 'vp09') { out.codecKey = 'vp9'; out.codec = 'VP9'; }
+        else out.codec = type.trim();
+      }
+
+      const tkhd = find(trak, 'tkhd');
+      if (tkhd) {
+        const mo = tkhd.s + (bytes[tkhd.s] === 1 ? 52 : 40);
+        const b = dv.getInt32(mo + 4);
+        if (Math.abs(b) === 0x10000) { const tmp = out.w; out.w = out.h; out.h = tmp; }
+      }
+
+      const stts = find(stbl, 'stts');
+      if (stts && ts) {
+        const n = dv.getUint32(stts.s + 4);
+        let cnt = 0, tot = 0;
+        for (let i = 0; i < n; i++) {
+          const c = dv.getUint32(stts.s + 8 + i * 8), d = dv.getUint32(stts.s + 12 + i * 8);
+          cnt += c; tot += c * d;
+        }
+        if (tot) out.fps = cnt * ts / tot;
+      }
+
+      const stsz = find(stbl, 'stsz');
+      if (stsz && seconds) {
+        const fixed = dv.getUint32(stsz.s + 4), n = dv.getUint32(stsz.s + 8);
+        let sum = 0;
+        if (fixed) sum = fixed * n;
+        else for (let i = 0; i < n; i++) sum += dv.getUint32(stsz.s + 12 + i * 4);
+        out.bitrate = sum * 8 / seconds;
+      }
+      return out;
+    }
+    throw new Error('Trek video tidak ditemukan.');
+  }
+
+  function readTimeHeader(leaf) {
+    const p = payloadStart(leaf);
+    const v = leaf.raw[p];
+    return v === 1
+      ? { version: 1, timescaleOffset: p + 20, durationOffset: p + 28, width: 8, timescale: u32(leaf.raw, p + 20), duration: u64(leaf.raw, p + 28) }
+      : { version: 0, timescaleOffset: p + 12, durationOffset: p + 16, width: 4, timescale: u32(leaf.raw, p + 12), duration: u32(leaf.raw, p + 16) };
+  }
+
+  function readTkhdDuration(tkhd) {
+    const p = payloadStart(tkhd);
+    const offset = tkhd.raw[p] === 1 ? p + 28 : p + 20;
+    return { durationOffset: offset, duration: u32(tkhd.raw, offset) };
+  }
+
+  function bumpTkhdDuration(tkhd, newDuration) {
+    const info = readTkhdDuration(tkhd);
+    const raw = tkhd.raw.slice();
+    wU32(raw, info.durationOffset, newDuration);
+    tkhd.raw = raw;
+  }
+
+  function zeroTimestamps(node) {
+    if (node.type === 'mvhd' || node.type === 'tkhd' || node.type === 'mdhd') {
+      const raw = node.raw.slice();
+      const p = payloadStart(node);
+      if (raw[p] === 1) { wU64(raw, p + 4, 0); wU64(raw, p + 12, 0); }
+      else { wU32(raw, p + 4, 0); wU32(raw, p + 8, 0); }
+      node.raw = raw;
+      return;
+    }
+    if (node.children) for (const c of node.children) zeroTimestamps(c);
+  }
+
+  function zeroCompressorName(outMoov) {
+    for (const trak of tracks(outMoov)) {
+      if (handlerOf(trak) !== 'vide') continue;
+      const stsd = path(trak, ['mdia', 'minf', 'stbl', 'stsd']);
+      if (!stsd) continue;
+      const compressorOffset = payloadStart(stsd) + 8 + 8 + 42;
+      if (compressorOffset + 32 > stsd.raw.byteLength) continue;
+      const raw = stsd.raw.slice();
+      for (let i = 0; i < 32; i++) raw[compressorOffset + i] = 0;
+      stsd.raw = raw;
+    }
+  }
+
+  function rescaleMovieTimescale(outMoov, newTimescale) {
+    const mvhd = child(outMoov, 'mvhd');
+    const mvhdInfo = readTimeHeader(mvhd);
+    const oldTimescale = mvhdInfo.timescale;
+    if (!oldTimescale || oldTimescale === newTimescale) return;
+    const ratio = newTimescale / oldTimescale;
+
+    const rawMvhd = mvhd.raw.slice();
+    wU32(rawMvhd, mvhdInfo.timescaleOffset, newTimescale);
+    const newDur = Math.round(mvhdInfo.duration * ratio);
+    if (mvhdInfo.width === 8) wU64(rawMvhd, mvhdInfo.durationOffset, newDur);
+    else wU32(rawMvhd, mvhdInfo.durationOffset, newDur);
+    mvhd.raw = rawMvhd;
+
+    for (const trak of tracks(outMoov)) {
+      const tkhd = child(trak, 'tkhd');
+      const d = readTkhdDuration(tkhd);
+      bumpTkhdDuration(tkhd, Math.round(d.duration * ratio));
+    }
+  }
+
+  function readChunkOffsets(trak) {
+    const stbl = path(trak, ['mdia', 'minf', 'stbl']);
+    const n = stbl.children.find(c => c.type === 'stco' || c.type === 'co64');
+    if (!n) throw new Error('Tabel stco/co64 tidak ditemukan.');
+    const is64 = n.type === 'co64';
+    const p = payloadStart(n);
+    const count = u32(n.raw, p + 4);
+    const offs = new Array(count);
+    let o = p + 8;
+    for (let i = 0; i < count; i++) {
+      offs[i] = is64 ? u64(n.raw, o) : u32(n.raw, o);
+      o += is64 ? 8 : 4;
+    }
+    return { is64, offsets: offs };
+  }
+
+  function setChunkOffsets(trak, offsets, forceUse64) {
+    const stbl = path(trak, ['mdia', 'minf', 'stbl']);
+    const idx = stbl.children.findIndex(c => c.type === 'stco' || c.type === 'co64');
+    const old = stbl.children[idx];
+    const use64 = forceUse64 || offsets.some(v => v > 0xffffffff);
+    const step = use64 ? 8 : 4;
+    const p = payloadStart(old);
+    const payload = new Uint8Array(8 + offsets.length * step);
+    payload.set(old.raw.slice(p, p + 4), 0);
+    wU32(payload, 4, offsets.length);
+    let o = 8;
+    for (const v of offsets) {
+      if (use64) wU64(payload, o, v);
+      else wU32(payload, o, v);
+      o += step;
+    }
+    stbl.children[idx] = {
+      type: use64 ? 'co64' : 'stco',
+      raw: box(use64 ? 'co64' : 'stco', payload),
+      children: null
+    };
+  }
+
+  function makeDataAtom(text) {
+    const utf8 = new TextEncoder().encode(text);
+    const payload = new Uint8Array(8 + utf8.byteLength);
+    wU32(payload, 0, 1);
+    wU32(payload, 4, 0);
+    payload.set(utf8, 8);
+    return box('data', payload);
+  }
+
+  function makeUdtaBox(tagText) {
+    const hdlrPayload = new Uint8Array(20);
+    hdlrPayload.set(new TextEncoder().encode('mdir'), 8);
+    const hdlr = box('hdlr', hdlrPayload);
+    const ilst = box('ilst', box('\u00a9too', makeDataAtom(tagText)));
+    const meta = box('meta', concat([new Uint8Array(4), hdlr, ilst]));
+    return box('udta', meta);
+  }
+
+  function readStsz(trak) {
+    const n = path(trak, ['mdia', 'minf', 'stbl', 'stsz']);
+    const p = payloadStart(n);
+    const defSize = u32(n.raw, p + 4);
+    const count = u32(n.raw, p + 8);
+    const sizes = new Array(count);
+    if (defSize) sizes.fill(defSize);
+    else {
+      let o = p + 12;
+      for (let i = 0; i < count; i++, o += 4) sizes[i] = u32(n.raw, o);
+    }
+    return sizes;
+  }
+
+  function readStsc(trak) {
+    const n = path(trak, ['mdia', 'minf', 'stbl', 'stsc']);
+    const p = payloadStart(n);
+    const count = u32(n.raw, p + 4);
+    const rows = [];
+    let o = p + 8;
+    for (let i = 0; i < count; i++, o += 12) {
+      rows.push([u32(n.raw, o), u32(n.raw, o + 4), u32(n.raw, o + 8)]);
+    }
+    return rows;
+  }
+
+  function getSampleSpans(trak) {
+    const sizes = readStsz(trak);
+    const stsc = readStsc(trak);
+    const { offsets } = readChunkOffsets(trak);
+    const spans = [];
+    let sampleIndex = 0;
+    for (let chunkNum = 1; chunkNum <= offsets.length && sampleIndex < sizes.length; chunkNum++) {
+      let entry = stsc[0];
+      for (const e of stsc) if (e[0] <= chunkNum) entry = e;
+      const count = Math.min(entry[1], sizes.length - sampleIndex);
+      let pos = offsets[chunkNum - 1];
+      for (let j = 0; j < count; j++) {
+        const len = sizes[sampleIndex++];
+        spans.push([pos, len]);
+        pos += len;
+      }
+    }
+    return spans;
+  }
+
+  function overwriteAudioTail(mediaPayload, audioTrak, mdatContentStart, count) {
+    const spans = getSampleSpans(audioTrak);
+    const n = Math.min(count, spans.length);
+    for (let i = spans.length - n; i < spans.length; i++) {
+      const [absOffset, size] = spans[i];
+      const relOffset = absOffset - mdatContentStart;
+      if (relOffset < 0 || relOffset + size > mediaPayload.length) continue;
+      for (let b = 0; b < size; b++) {
+        mediaPayload[relOffset + b] = b < AUDIO_TAIL_FILLER.length ? AUDIO_TAIL_FILLER[b] : 0;
+      }
+    }
+  }
+
+  function makeMdatHeader(payloadLength) {
+    const size8 = 8 + payloadLength;
+    if (size8 <= 0xffffffff) {
+      const h = new Uint8Array(8);
+      wU32(h, 0, size8);
+      setType(h, 4, 'mdat');
+      return h;
+    }
+    const h = new Uint8Array(16);
+    wU32(h, 0, 1);
+    setType(h, 4, 'mdat');
+    wU64(h, 8, 16 + payloadLength);
+    return h;
+  }
+
+  function patchContainer(input, opts) {
+    opts = opts || {};
+    const newMovieTimescale = Number(opts.movieTimescale) || 1000;
+    const tagText = String(opts.tagText || 'CapCut');
+    input = input instanceof Uint8Array ? input : new Uint8Array(input);
+
+    const top = [];
+    let o = 0;
+    while (o + 8 <= input.length) {
+      const h = readHeader(input, o, input.length);
+      if (!h) break;
+      top.push(h);
+      o = h.end;
+    }
+    const ftyp = top.find(x => x.type === 'ftyp');
+    const moovTop = top.find(x => x.type === 'moov');
+    const mdats = top.filter(x => x.type === 'mdat');
+    if (!ftyp || !moovTop || mdats.length !== 1) {
+      throw new Error('File membutuhkan ftyp, moov, dan tepat satu mdat.');
+    }
+    if (top.some(x => ['moof', 'sidx', 'mfra'].includes(x.type))) {
+      throw new Error('Fragmented MP4 (fMP4) tidak didukung.');
+    }
+
+    const mdat = mdats[0];
+    const mdatContentStart = mdat.offset + mdat.header;
+    const mediaPayload = input.slice(mdatContentStart, mdat.end);
+
+    const moov = {
+      type: 'moov',
+      raw: input.slice(moovTop.offset, moovTop.end),
+      children: parseTree(input, moovTop.offset + moovTop.header, moovTop.end)
+    };
+    const outMoov = cloneTree(moov);
+
+    const audioTrakOriginal = tracks(moov).find(t => handlerOf(t) === 'soun');
+    if (audioTrakOriginal && audioFormatOf(audioTrakOriginal) === 'mp4a') {
+      overwriteAudioTail(mediaPayload, audioTrakOriginal, mdatContentStart, AUDIO_TAIL_SAMPLE_COUNT);
+    }
+
+    outMoov.children = outMoov.children.filter(c => c.type !== 'meta');
+    zeroTimestamps(outMoov);
+    zeroCompressorName(outMoov);
+    rescaleMovieTimescale(outMoov, newMovieTimescale);
+    outMoov.children.push({ type: 'udta', raw: makeUdtaBox(tagText), children: null });
+
+    const ftypBytes = input.slice(ftyp.offset, ftyp.end);
+    const free = box('free', new Uint8Array(0));
+    const mdatHeader = makeMdatHeader(mediaPayload.length);
+
+    const originalOffsets = tracks(outMoov).map(t => readChunkOffsets(t));
+    tracks(outMoov).forEach((t, i) => setChunkOffsets(t, originalOffsets[i].offsets.map(() => 0), originalOffsets[i].is64));
+    const moovPlaceholder = serialize(outMoov);
+
+    const newMediaStart = ftypBytes.length + moovPlaceholder.length + free.length + mdatHeader.length;
+    const shift = newMediaStart - (mdat.offset + mdat.header);
+
+    tracks(outMoov).forEach((t, i) => {
+      const shifted = originalOffsets[i].offsets.map(v => v + shift);
+      setChunkOffsets(t, shifted, originalOffsets[i].is64 || shifted.some(v => v > 0xffffffff));
+    });
+    const moovBytes = serialize(outMoov);
+    if (moovBytes.length !== moovPlaceholder.length) {
+      throw new Error('Ukuran moov berubah saat kalkulasi offset.');
+    }
+
+    return concat([ftypBytes, moovBytes, free, mdatHeader, mediaPayload]);
+  }
+
+  // 4. UI Wiring
+  const fileInput = document.getElementById('fileInput');
+  const dropzone = document.getElementById('dropzone');
+  const metaPanel = document.getElementById('metaPanel');
+  const fileNameEl = document.getElementById('fileName');
+  const btnPatch = document.getElementById('btnPatch');
+  const progWrap = document.getElementById('progWrap');
+  const progBar = document.getElementById('progBar');
+  const progLabel = document.getElementById('progLabel');
+  const resultCard = document.getElementById('resultCard');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultDesc = document.getElementById('resultDesc');
+  const btnDownload = document.getElementById('btnDownload');
+  const errBox = document.getElementById('errBox');
+  const presetCapcut = document.getElementById('presetCapcut');
+  const preset60 = document.getElementById('preset60');
+  const statusLed = document.getElementById('statusLed');
+
+  let selectedFile = null;
+  let currentMeta = null;
+  let blobUrl = null;
+  let opts = { tagText: 'CapCut', movieTimescale: 1000 };
+  let busy = false;
+
+  const fmtSize = (n) => {
+    const u = ['B', 'KB', 'MB', 'GB'];
+    let i = 0, x = n;
+    while (x >= 1024 && i < 3) { x /= 1024; i++; }
+    return x.toFixed(i ? 1 : 0) + ' ' + u[i];
+  };
+  const fmtBitrate = (m) => {
+    if (!m || !m.bitrate) return '—';
+    return m.bitrate >= 1e6 ? (m.bitrate / 1e6).toFixed(1) + ' Mbps' : Math.round(m.bitrate / 1e3) + ' kbps';
+  };
+
+  function setLedProcessing(processing) {
+    if (!statusLed) return;
+    if (processing) {
+      statusLed.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24] animate-pulse flex-shrink-0 transition-all duration-300';
+    } else {
+      statusLed.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_12px_#34d399] flex-shrink-0 transition-all duration-300';
+    }
+  }
+
+  function showError(msg) {
+    errBox.textContent = msg;
+    errBox.classList.remove('hidden');
+  }
+  function clearError() {
+    errBox.textContent = '';
+    errBox.classList.add('hidden');
+  }
+  function setProg(pct, text) {
+    progWrap.classList.remove('hidden');
+    progWrap.classList.add('flex');
+    progBar.style.width = pct + '%';
+    progLabel.textContent = text || (pct + '%');
+  }
+
+  function selectPreset(btn) {
+    opts = { tagText: btn.dataset.tag, movieTimescale: Number(btn.dataset.ts) };
+    presetCapcut.classList.toggle('active', opts.movieTimescale === 1000);
+    preset60.classList.toggle('active', opts.movieTimescale === 600);
+  }
+  presetCapcut.onclick = () => selectPreset(presetCapcut);
+  preset60.onclick = () => selectPreset(preset60);
+
+  async function onFileChosen(file) {
+    if (busy || !file) return;
+    clearError();
+    resultCard.classList.add('hidden');
+    resultCard.classList.remove('bg-amber-500/12', 'border-amber-400/40');
+    resultCard.classList.add('bg-emerald-500/10', 'border-emerald-400/35');
+    progWrap.classList.add('hidden');
+    progWrap.classList.remove('flex');
+    if (blobUrl) { URL.revokeObjectURL(blobUrl); blobUrl = null; }
+
+    selectedFile = file;
+    fileNameEl.textContent = file.name;
+    document.getElementById('specSize').textContent = fmtSize(file.size);
+    document.getElementById('specRes').textContent = '…';
+    document.getElementById('specFps').textContent = '…';
+    document.getElementById('specBitrate').textContent = '…';
+    document.getElementById('specCodec').textContent = '…';
+    document.getElementById('chip-avc').classList.remove('hit');
+    document.getElementById('chip-hevc').classList.remove('hit');
+    document.getElementById('chip-mp4').classList.remove('hit');
+    document.getElementById('chip-mov').classList.remove('hit');
+
+    dropzone.classList.add('hidden');
+    metaPanel.classList.remove('hidden');
+
+    try {
+      const headSlice = await file.slice(0, Math.min(file.size, 8 * 1024 * 1024)).arrayBuffer();
+      let meta = null;
+      try { meta = parseVideoMeta(new Uint8Array(headSlice)); } catch (_) {}
+      currentMeta = meta;
+      if (meta) {
+        document.getElementById('specRes').textContent = meta.w && meta.h ? (meta.w + '×' + meta.h) : '—';
+        document.getElementById('specFps').textContent = meta.fps ? String(Math.round(meta.fps * 100) / 100) : '—';
+        document.getElementById('specBitrate').textContent = fmtBitrate(meta);
+        document.getElementById('specCodec').textContent = meta.codec || '—';
+        if (meta.codecKey === 'avc') document.getElementById('chip-avc').classList.add('hit');
+        if (meta.codecKey === 'hevc') document.getElementById('chip-hevc').classList.add('hit');
+        if (meta.container === 'MP4') document.getElementById('chip-mp4').classList.add('hit');
+        if (meta.container === 'MOV') document.getElementById('chip-mov').classList.add('hit');
+      }
+    } catch (e) {
+      showError(e.message || String(e));
+    }
+  }
+
+  document.getElementById('btnPick').onclick = (e) => { e.stopPropagation(); fileInput.click(); };
+  document.getElementById('btnChange').onclick = () => {
+    if (busy) return;
+    dropzone.classList.remove('hidden');
+    metaPanel.classList.add('hidden');
+    resultCard.classList.add('hidden');
+    document.getElementById('chip-avc').classList.remove('hit');
+    document.getElementById('chip-hevc').classList.remove('hit');
+    document.getElementById('chip-mp4').classList.remove('hit');
+    document.getElementById('chip-mov').classList.remove('hit');
+    clearError();
+  };
+  dropzone.onclick = () => fileInput.click();
+  dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag'); });
+  dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag'));
+  dropzone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    dropzone.classList.remove('drag');
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f) onFileChosen(f);
+  });
+  fileInput.onchange = () => {
+    if (fileInput.files && fileInput.files[0]) onFileChosen(fileInput.files[0]);
+  };
+
+  btnPatch.onclick = async () => {
+    if (busy || !selectedFile) return;
+    busy = true;
+    setLedProcessing(true);
+    clearError();
+    resultCard.classList.add('hidden');
+    btnPatch.disabled = true;
+
+    try {
+      const total = selectedFile.size;
+      const out = new Uint8Array(total);
+      const chunkSize = 8 * 1024 * 1024;
+      for (let off = 0; off < total; off += chunkSize) {
+        const end = Math.min(off + chunkSize, total);
+        out.set(new Uint8Array(await selectedFile.slice(off, end).arrayBuffer()), off);
+        setProg(Math.round((end / total) * 55), Math.round((end / total) * 55) + '% Baca');
+      }
+
+      if (!currentMeta) {
+        try { currentMeta = parseVideoMeta(out); } catch (_) {}
+      }
+
+      setProg(75, '75% Patch');
+      const patched = patchContainer(out, opts);
+      setProg(100, '100% Selesai');
+
+      const blob = new Blob([patched], { type: 'video/mp4' });
+      blobUrl = URL.createObjectURL(blob);
+      const base = selectedFile.name.replace(/\.[^.]+$/, '');
+      btnDownload.href = blobUrl;
+      btnDownload.download = `${base}_CapCut_FastStart.mp4`;
+
+      const mbps = currentMeta && currentMeta.bitrate ? (currentMeta.bitrate / 1e6) : 0;
+      const highWarn = mbps > 28;
+      if (highWarn) {
+        resultCard.classList.remove('bg-emerald-500/10', 'border-emerald-400/35');
+        resultCard.classList.add('bg-amber-500/12', 'border-amber-400/40');
+        resultTitle.className = 'text-xs font-extrabold text-amber-300';
+      } else {
+        resultCard.classList.remove('bg-amber-500/12', 'border-amber-400/40');
+        resultCard.classList.add('bg-emerald-500/10', 'border-emerald-400/35');
+        resultTitle.className = 'text-xs font-extrabold text-emerald-300';
+      }
+
+      resultTitle.textContent = highWarn
+        ? `⚠️ Ter-Patch (Bitrate ${mbps.toFixed(1)} Mbps Tinggi)`
+        : '✓ Video Berhasil Di-Patch (FastStart + CapCut)';
+      resultDesc.textContent = highWarn
+        ? `Atom moov dipindah ke depan + ©too=${opts.tagText} terpasang, tetapi bitrate >28 Mbps berisiko di-reencode server atau bikin HP penonton lag.`
+        : `Atom moov dipindah ke depan + ©too=${opts.tagText} (Timescale ${opts.movieTimescale}) terpasang. Stream video 100% utuh tanpa kompresi ulang.`;
+      resultCard.classList.remove('hidden');
+
+      animateFpsRev(760);
+    } catch (err) {
+      showError('Gagal mem-patch video: ' + (err && err.message ? err.message : String(err)));
+    } finally {
+      busy = false;
+      setLedProcessing(false);
+      btnPatch.disabled = false;
+    }
+  };
+})();
+</script>
+</body>
+  </html>
